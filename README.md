@@ -51,7 +51,7 @@ Au démarrage, aucune séance n'est sélectionnée. Un brouillon non enregistré
 
 Chaque séance terminée est enregistrée dans l'historique de cet appareil, sans synchronisation entre appareils. Les performances affichées en fin de séance et dans l'historique concernent uniquement les étapes **Effort** : durée et distance réalisées, allure et vitesse moyennes, fréquence cardiaque moyenne et maximale. La vitesse peut être estimée si le tapis ne transmet pas de mesure ; les valeurs cardiaques absentes sont indiquées par « — ». Le graphique et l'export TCX conservent la séance complète.
 
-Dans le graphique du récapitulatif, l'échelle cardiaque commence à la fréquence minimale mesurée hors pause. Les titres colorés des axes identifient les courbes.
+Les graphiques cardiaques utilisent une échelle démarrant à 80 bpm et se terminant 20 bpm au-dessus de la fréquence maximale relevée. Les titres colorés des axes identifient les courbes.
 
 Pour supprimer une séance de l'historique, ouvrez son détail puis choisissez **Supprimer de l'historique** et confirmez. Le programme enregistré dans la bibliothèque n'est pas supprimé.
 
@@ -59,7 +59,7 @@ Seule la dernière séance de l'ancienne version peut être récupérée : les t
 
 ## Versions
 
-ClickRun 2.10 inclut les fonctionnalités de Tapis-RUN-500 v2.9 et conserve ses adaptations Android et son stockage séparé. Les versions précédentes restent disponibles dans l'historique du dépôt.
+ClickRun 2.11 inclut les fonctionnalités de Tapis-RUN-500 v2.11 et conserve ses adaptations Android et son stockage séparé. Les versions précédentes restent disponibles dans l'historique du dépôt.
 
 ## Projet Android
 
