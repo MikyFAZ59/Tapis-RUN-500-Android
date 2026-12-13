@@ -55,4 +55,6 @@ Le dossier `android/` contient le projet TWA généré avec Bubblewrap 1.28.1 po
 
 La construction nécessite JDK 17 et les outils Android (SDK et plateforme API 36). Depuis `android/`, `./gradlew assembleDebug` construit une version de test et `./gradlew bundleRelease` un bundle de production non signé ; la signature de publication doit être configurée séparément et la clé conservée hors du dépôt.
 
+Le workflow manuel **Build Android debug** produit un APK de test en tant qu'artefact GitHub Actions, conservé 7 jours. Cet APK de développement n'est pas destiné au Play Store et sa signature est différente d'une signature de publication.
+
 La TWA n'est pas encore vérifiée : il faut publier `/.well-known/assetlinks.json` à la racine de `mikyfaz59.github.io`, avec l'empreinte SHA-256 du certificat utilisé pour signer l'application. Ajouter aussi l'empreinte du certificat Play App Signing pour la version distribuée par Google Play. Sans cette association, l'application s'ouvre avec la barre du navigateur. Tester sur un appareil Android la connexion Bluetooth, les commandes du tapis et les exports avant toute publication.
