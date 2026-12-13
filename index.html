@@ -2,7 +2,7 @@
 <html lang="fr">
 <head>
 <meta charset="utf-8">
-<title>Fractionné tapis v2.2</title>
+<title>ClickRun</title>
 <meta name="claude:search" content="Application tablette de fractionné : séances XML, tapis Bluetooth FTMS, ceinture cardiaque Bluetooth, synthèse vocale et export TCX.">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#14262e">
@@ -574,7 +574,7 @@ body.history-detail #history{--bg:#e9eef0;--card:#fff;--ink:#14262e;--mut:#566a7
 </main>
 <script>
 const $=id=>document.getElementById(id);
-const load=(k,d)=>{try{return JSON.parse(localStorage.getItem(k))??d}catch{return d}};
+const load=(k,d)=>{try{return JSON.parse(localStorage.getItem(`clickrun:${k}`))??d}catch{return d}};
 const sec=t=>{const p=String(t).replace(',','.').split(':').map(Number);return Math.max(0,Math.round(p.length>1?p[0]*60+p[1]:p[0]*60))||0};
 const mmss=s=>Math.floor(s/60)+':'+String(Math.floor(s%60)).padStart(2,'0');
 const pace=v=>v>0?mmss(Math.round(3600/v))+' /km':'arrêt';
@@ -598,7 +598,7 @@ if(!pendingDraft||!Array.isArray(pendingDraft.steps))pendingDraft=Array.isArray(
 const snapshot=()=>JSON.stringify([$('name').value,prog]);
 function persistDraft(){
  const draft={steps:structuredClone(prog),name:$('name').value,selectedName};
- try{localStorage.setItem('trainingDraft',JSON.stringify(draft));pendingDraft=draft;draftStorageError=false;return true}
+ try{localStorage.setItem('clickrun:trainingDraft',JSON.stringify(draft));pendingDraft=draft;draftStorageError=false;return true}
  catch{
   draftStorageError=true;
   const message='Impossible de sauvegarder le brouillon sur cet appareil.';
@@ -608,7 +608,7 @@ function persistDraft(){
  }
 }
 function persistLibrary(next){
- try{localStorage.setItem('lib',JSON.stringify(next));lib=next;return true}
+ try{localStorage.setItem('clickrun:lib',JSON.stringify(next));lib=next;return true}
  catch{$('importStatus').textContent='Impossible d’enregistrer les séances sur cet appareil.';return false}
 }
 function mayLeaveEditor(){
@@ -737,7 +737,7 @@ $('deleteTraining').onclick=()=>{
  const next=Object.assign(Object.create(null),lib);delete next[n];
  if(!persistLibrary(next))return;
  editing=false;selectedName=null;prog=[];$('name').value='';setEditor(false);rows(false);saved();
- try{localStorage.removeItem('trainingDraft');localStorage.removeItem('prog');pendingDraft=null;
+ try{localStorage.removeItem('clickrun:trainingDraft');localStorage.removeItem('clickrun:prog');pendingDraft=null;
   $('importStatus').textContent=`Séance « ${n} » supprimée.`
  }catch{$('importStatus').textContent=`Séance « ${n} » supprimée, mais impossible d’effacer son brouillon sur cet appareil.`}
 };
@@ -902,7 +902,7 @@ $('bt').onclick=async()=>{
  try{
   const dev=await navigator.bluetooth.requestDevice({filters:[{services:[0x1826]}]});
   treadmillStorageWarning='';
-  try{localStorage.setItem('treadmillDeviceId',dev.id)}
+  try{localStorage.setItem('clickrun:treadmillDeviceId',dev.id)}
   catch{treadmillStorageWarning=' Impossible de mémoriser le tapis pour le prochain démarrage.'}
   await connectTreadmill(dev)
  }catch(e){
@@ -913,7 +913,7 @@ $('bt').onclick=async()=>{
 function startAutomaticTreadmill(){
  if(!navigator.bluetooth){status('Bluetooth indisponible : ouvrez la page dans Chrome, en HTTPS.');return}
  let id;
- try{id=localStorage.getItem('treadmillDeviceId')}
+ try{id=localStorage.getItem('clickrun:treadmillDeviceId')}
  catch{status('Impossible de retrouver le tapis mémorisé : sélectionnez-le avec « Connecter le tapis ».');return}
  if(!id){status('Sélectionnez le tapis une première fois pour activer la connexion automatique.');return}
  if(!navigator.bluetooth.getDevices){status('Connexion automatique indisponible dans ce navigateur : utilisez « Connecter le tapis ».');return}
@@ -1102,7 +1102,7 @@ function finish(){clearInterval(timer);voicePause(true);if('speechSynthesis'in w
  resultFromHistory=false;pendingHistoryResult=result;showEnd();savePendingHistory()}
 function openHistoryDb(){
  return new Promise((resolve,reject)=>{
-  const request=indexedDB.open('run500-history',1);
+  const request=indexedDB.open('clickrun-history',1);
   request.onupgradeneeded=()=>request.result.createObjectStore('sessions',{keyPath:'id'});
   request.onsuccess=()=>resolve(request.result);
   request.onerror=()=>reject(request.error);
@@ -1122,7 +1122,7 @@ async function migrateLastResult(){
  const old=load('result',null);
  if(!old||!Array.isArray(old.laps)||!Array.isArray(old.pts))return;
  await historyOperation('readwrite',store=>store.put({...old,id:`legacy-${old.t0}`}));
- localStorage.removeItem('result')
+ localStorage.removeItem('clickrun:result')
 }
 async function savePendingHistory(){
  if(!pendingHistoryResult)return;

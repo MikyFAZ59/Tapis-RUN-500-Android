@@ -1,7 +1,7 @@
 {
   "id": "./",
-  "name": "Fractionné Run500",
-  "short_name": "Run500",
+  "name": "ClickRun",
+  "short_name": "ClickRun",
   "description": "Séances de fractionné sur tapis de course",
   "lang": "fr",
   "start_url": "./",

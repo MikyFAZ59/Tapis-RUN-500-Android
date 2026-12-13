@@ -1,9 +1,11 @@
-# Tapis-RUN-500
-Création de fractionné sur tapis de course
+# ClickRun
+Projet indépendant de Tapis-RUN-500 pour les séances de fractionné sur tapis de course.
 
 ## Installation sur Android
 
-Le dépôt contient une PWA installable déployée sur GitHub Pages : `https://mikyfaz59.github.io/Tapis-RUN-500/`.
+Le dépôt contient une PWA installable déployée sur GitHub Pages : `https://mikyfaz59.github.io/Tapis-RUN-500-Android/`.
+
+ClickRun utilise son propre stockage sur cet appareil, séparé de Tapis-RUN-500 : les séances, brouillons et historiques ne sont pas synchronisés. Pour transférer un programme, exportez-le au format XML depuis l'autre application puis importez-le dans ClickRun.
 
 Sur la tablette Honor Pad 10, ouvrez cette adresse dans Chrome, puis choisissez **Installer l’application** sur la page ou **⋮ > Installer l’application** dans le menu du navigateur. L’installation nécessite la connexion HTTPS et le navigateur Chrome; l’application pourra ensuite être lancée depuis l’écran d’accueil en plein écran.
 
@@ -45,4 +47,4 @@ Seule la dernière séance de l'ancienne version peut être récupérée : les t
 
 ## Versions
 
-La version actuelle est la 2.2. La [version 1.16](./index.v1.16.html) reste accessible dans le navigateur ; l’application installée ouvre la version actuelle.
+ClickRun est issu de Tapis-RUN-500 v2.2 et évolue séparément.
