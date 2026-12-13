@@ -19,7 +19,17 @@ La reconnexion automatique nécessite un navigateur compatible avec `Bluetooth.g
 
 Sur l'accueil, la pastille de chaque appareil est verte lorsqu'il est connecté et rouge sinon. Touchez une pastille pour afficher le détail de son état ou d'une erreur.
 
-Sur l'accueil, **Plein écran** agrandit l'application dans les navigateurs compatibles ; l'application installée demande déjà ce mode au lancement. Choisissez **Démarrer en auto** pour envoyer au tapis les réglages de vitesse et de pente à chaque étape et une commande d'arrêt en fin de séance. Ce mode nécessite un tapis connecté acceptant les commandes. Avec **Démarrer en manuel**, réglez et arrêtez le tapis vous-même ; les mesures reçues restent disponibles.
+Dans **Paramètres de séance**, choisissez le thème sombre (par défaut), clair ou automatique selon l'appareil. Le choix est conservé sur cet appareil.
+
+Sur l'accueil, **Plein écran** agrandit l'application dans les navigateurs compatibles ; l'application installée demande déjà ce mode au lancement. Choisissez **Démarrer en auto** pour envoyer au tapis les réglages de vitesse et de pente à chaque étape et une commande d'arrêt en fin de séance. Le pilotage nécessite un tapis connecté acceptant les commandes. Avec **Démarrer en manuel**, réglez et arrêtez le tapis vous-même ; les mesures reçues restent disponibles.
+
+Sans séance sélectionnée, **Démarrer en manuel** lance une **séance libre** sans programme ni durée cible : quatre gros boutons permettent de choisir l'allure de départ (4, 6, 8 ou 10 km/h), puis un compte à rebours visuel de 5 à 0 précède le lancement du tapis connecté acceptant les commandes Bluetooth à l'allure choisie. Si les annonces vocales sont activées, la voix compte de 5 à 1 puis dit « Début de séance ». Le démarrage peut être annulé pendant le choix ou le compte à rebours ; il est également annulé si l'application passe en arrière-plan. Vous pouvez ensuite régler la vitesse et la pente directement sur le tapis. Touchez le bloc vitesse pour ouvrir le choix de vitesse : chaque bouton demande immédiatement au tapis la vitesse indiquée (11, 12, 13, 14, 15 ou 16 km/h) et peut donc aussi le ralentir ; **Annuler** ferme le choix sans envoyer de commande. L'application indique si la commande n'est pas confirmée et affiche les mesures réellement reçues. Vous arrêtez toujours le tapis vous-même. Le graphique se construit à partir des mesures reçues. L'application enregistre le temps, la distance calculée à partir de la vitesse reçue, le dénivelé calculé à partir de la pente reçue et, si connecté, le cardio. En cas d'interruption des mesures, le chronomètre continue et un avertissement signale que la distance ou le dénivelé est incomplet ; l'allure moyenne est masquée si la vitesse a manqué. La séance est enregistrée dans l'historique et peut être exportée en TCX. Cliquez à nouveau sur la séance sélectionnée pour la désélectionner ; un brouillon non enregistré est conservé sur l'appareil.
+
+Si la réponse Bluetooth à une commande de vitesse manque ou qu'une écriture échoue, vérifiez la vitesse sur le tapis : la commande a pu être appliquée malgré l'erreur. L'application demande alors de reconnecter le tapis avant une nouvelle commande. Une commande explicitement refusée peut être tentée à nouveau.
+
+Les durées s'affichent en minutes et secondes, puis en heures, minutes et secondes à partir d'une heure.
+
+Sans tapis connecté, les démarrages auto et manuel affichent une simulation signalée à l'écran. Pour une séance programmée, la vitesse et la pente suivent le programme ; pour une séance libre, la vitesse choisie reste constante sauf si vous la modifiez dans l'écran de choix et la pente est de 0 %. La simulation n'envoie aucune commande, même si le tapis se reconnecte pendant l'aperçu. Elle n'est ni enregistrée dans l'historique ni exportable en TCX.
 
 ## Export et import des séances
 
@@ -35,7 +45,7 @@ Pendant la course, la fréquence cardiaque se trace en rouge en temps réel sur 
 
 Dans l'éditeur, le panneau **Programme** regroupe les étapes et l'ajout d'intervalles. Le bouton de démarrage se trouve sous la visualisation de la séance. Les annonces vocales et la piste virtuelle se règlent dans **Paramètres de séance** ; les annonces sont programmées 10 secondes avant le prochain segment par défaut.
 
-Un brouillon non enregistré est restauré automatiquement au démarrage. Les modifications du programme doivent être enregistrées pour mettre à jour la séance dans la bibliothèque.
+Au démarrage, aucune séance n'est sélectionnée. Un brouillon non enregistré reste disponible via **Reprendre le brouillon** ; il peut aussi être conservé en désélectionnant une séance modifiée. Les modifications du programme doivent être enregistrées pour mettre à jour la séance dans la bibliothèque.
 
 ## Historique et bilan des efforts
 
@@ -47,7 +57,7 @@ Seule la dernière séance de l'ancienne version peut être récupérée : les t
 
 ## Versions
 
-ClickRun est issu de Tapis-RUN-500 v2.2 et évolue séparément.
+ClickRun inclut les fonctionnalités de Tapis-RUN-500 v2.9 et conserve ses adaptations Android et son stockage séparé. Les versions précédentes restent disponibles dans l'historique du dépôt.
 
 ## Projet Android
 
