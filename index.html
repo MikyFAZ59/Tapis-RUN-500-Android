@@ -351,6 +351,74 @@ body.history-detail #history{--bg:#e9eef0;--card:#fff;--ink:#14262e;--mut:#566a7
  body.running .run-metrics .metric strong{font-size:clamp(26px,6vh,42px)}
  body.running .run-actions button{height:52px}
 }
+/* Adaptation téléphones et tablettes en portrait */
+@media(max-width:600px){
+ main{padding:10px}
+ section{padding:12px}
+ #dashboard .connection-bar{display:grid;grid-template-columns:1fr 1fr;gap:6px;padding:8px}
+ #dashboard .connection-bar h2,#dashboard .home-fullscreen{display:none}
+ #dashboard .connection-device{flex-wrap:nowrap;gap:2px;padding:4px}
+ #dashboard .connection-device button:not(.connection-dot){flex:1;min-width:0;min-height:40px;padding:4px 6px;font-size:12px;line-height:1.15}
+ #dashboard .program-summary{grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+ #dashboard .program-summary .metric{padding:6px 2px}
+ #dashboard .program-summary .metric span{font-size:11px}
+ #dashboard .program-summary .metric strong{font-size:19px}
+ #dashboard #previewPlot{height:auto;aspect-ratio:1000/540}
+ #dashboard #previewPlot svg{display:block;height:100%}
+ .preview-card svg text,.result-chart svg text,.run-plot svg text{font-size:27px}
+ .preview-legend,.result-legend,.legend{gap:6px 12px;font-size:12px}
+ .preview-options{gap:6px 14px;font-size:13px;margin-top:6px}
+ .preview-actions{grid-template-columns:1fr}
+ .preview-actions button{min-height:60px}
+ .history-entry{flex-direction:row;align-items:center}
+}
+@media(max-width:850px) and (orientation:portrait){
+ body.running{overflow:hidden}
+ body.running main{max-width:none;height:100dvh;padding:10px;display:flex;flex-direction:column}
+ body.running h1{display:none}
+ body.running #run{flex:1;min-height:0;display:flex;flex-direction:column;gap:8px}
+ body.running #run>section{margin:0;padding:clamp(8px,1.4vh,16px)}
+ body.running #run .run-timer .big{font-size:clamp(48px,9vh,100px)}
+ body.running #run .run-plot-card{flex:1 1 0;min-height:130px;display:flex;flex-direction:column}
+ body.running #run .run-plot-card h2{margin:0 0 4px;font-size:16px}
+ body.running #run .run-plot-card #runPlot{flex:1;min-height:0;display:flex}
+ body.running #run .run-plot-card svg{flex:1;min-height:0;height:100%;max-height:calc(100vw*.6);aspect-ratio:auto}
+ body.running #run .run-plot-card{justify-content:center}
+ body.running #run .run-value strong{font-size:clamp(32px,5.5vh,64px)}
+ body.running #run .run-value span{font-size:clamp(12px,2vh,19px)}
+ body.running #run .run-values.next-step{padding:clamp(6px,1vh,14px)}
+ body.running #run .run-metrics{gap:2px}
+ body.running #run .run-metrics .metric strong{font-size:clamp(18px,3vh,32px)}
+ body.running #run .run-metrics .metric span{font-size:11px}
+ body.running #run #meas{grid-column:1/-1;margin:0;font-size:12px}
+ body.running .run-actions button{height:56px;font-size:14px}
+}
+@media(max-height:499px) and (orientation:landscape){
+ body.running{overflow:hidden}
+ body.running main{max-width:none;width:100%;height:100dvh;padding:6px;display:flex;flex-direction:column}
+ body.running h1{display:none}
+ body.running #run{flex:1;min-height:0;display:grid;grid-template-columns:minmax(0,.7fr) minmax(0,1.3fr);grid-template-rows:auto minmax(0,1fr) minmax(0,1fr) auto auto;grid-template-areas:"timer plot" "current plot" "next plot" "metrics metrics" "actions actions";gap:6px}
+ body.running #run>section{margin:0;min-height:0;padding:6px 10px}
+ body.running #run .run-timer{grid-area:timer}
+ body.running #run .run-timer h2{margin:0;font-size:15px}
+ body.running #run .run-timer .big{font-size:clamp(34px,16vh,64px)}
+ body.running #run .run-plot-card{grid-area:plot;display:flex;flex-direction:column}
+ body.running #run .run-plot-card h2{margin:0 0 2px;font-size:14px}
+ body.running #run .run-plot-card #runPlot{flex:1;min-height:0;display:flex}
+ body.running #run .run-plot-card svg{flex:1;min-height:0;height:100%;max-height:none;aspect-ratio:auto}
+ body.running #run .legend{font-size:11px;gap:4px 10px}
+ body.running #run .current-values{grid-area:current}
+ body.running #run .next-step{grid-area:next;padding:4px 10px}
+ body.running #run .next-step-name{font-size:13px}
+ body.running #run .run-value strong{font-size:clamp(24px,9vh,44px)}
+ body.running #run .run-value span{font-size:11px}
+ body.running #run #metrics{grid-area:metrics}
+ body.running #run .run-metrics .metric strong{font-size:clamp(16px,6vh,26px)}
+ body.running #run .run-metrics .metric span{font-size:11px}
+ body.running #run #meas{grid-column:1/-1;margin:0;font-size:11px}
+ body.running #runActions{grid-area:actions}
+ body.running .run-actions button{height:44px;min-height:44px;font-size:14px}
+}
 [hidden]{display:none!important}
 </style>
 </head>
@@ -1172,7 +1240,7 @@ function drawResultPlot(r,target='resultPlot',includeHeartRate=$('showHr').check
   $('previewElevationLegend').hidden=!showElevation;
   $('previewGradeLegend').hidden=!showGrade
  }
- $(target).innerHTML=`<svg viewBox="0 0 ${viewWidth} 390" role="img" aria-label="Graphique de la vitesse${showElevation?', du dénivelé cumulé':''}${showGrade?', de la pente programmée':''}${showHeartRate?' et de la fréquence cardiaque':''} en fonction du temps">
+ $(target).innerHTML=`<svg viewBox="0 0 ${viewWidth} 390"${target==='previewPlot'&&matchMedia('(max-width:600px)').matches?' preserveAspectRatio="none"':''} role="img" aria-label="Graphique de la vitesse${showElevation?', du dénivelé cumulé':''}${showGrade?', de la pente programmée':''}${showHeartRate?' et de la fréquence cardiaque':''} en fonction du temps">
   ${grid}
   <line x1="${left}" y1="${top}" x2="${left}" y2="${top+h}" stroke="var(--plot-speed)" stroke-width="2"/>
   ${showElevation?`<line x1="${left+w}" y1="${top}" x2="${left+w}" y2="${top+h}" stroke="var(--plot-elevation)" stroke-width="2"/>`:''}
@@ -1189,6 +1257,7 @@ function drawResultPlot(r,target='resultPlot',includeHeartRate=$('showHr').check
   <text x="${left+w/2}" y="382" text-anchor="middle" fill="var(--plot-text)">Temps écoulé (min:s)</text>
  </svg>`
 }
+matchMedia('(max-width:600px)').addEventListener('change',()=>{if(typeof drawPreviewPlot==='function')drawPreviewPlot()});
 function drawPreviewPlot(){
  const steps=prog.map(p=>({...p,t:sec(p.d)})).filter(p=>p.t>0);
  const hasPreview=editing&&steps.length>0;
