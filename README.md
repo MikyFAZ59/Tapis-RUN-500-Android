@@ -59,7 +59,7 @@ Seule la dernière séance de l'ancienne version peut être récupérée : les t
 
 ## Versions
 
-ClickRun inclut les fonctionnalités de Tapis-RUN-500 v2.9 et conserve ses adaptations Android et son stockage séparé. Les versions précédentes restent disponibles dans l'historique du dépôt.
+ClickRun 2.10 inclut les fonctionnalités de Tapis-RUN-500 v2.9 et conserve ses adaptations Android et son stockage séparé. Les versions précédentes restent disponibles dans l'historique du dépôt.
 
 ## Projet Android
 
