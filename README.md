@@ -48,3 +48,11 @@ Seule la dernière séance de l'ancienne version peut être récupérée : les t
 ## Versions
 
 ClickRun est issu de Tapis-RUN-500 v2.2 et évolue séparément.
+
+## Projet Android
+
+Le dossier `android/` contient le projet TWA généré avec Bubblewrap 1.28.1 pour le paquet `com.mikyfaz59.clickrun`. Il ouvre l'adresse ClickRun ci-dessus dans un navigateur Android compatible. Il ne contient aucune clé de signature.
+
+La construction nécessite JDK 17 et les outils Android (SDK et plateforme API 36). Depuis `android/`, `./gradlew assembleDebug` construit une version de test et `./gradlew bundleRelease` un bundle de production non signé ; la signature de publication doit être configurée séparément et la clé conservée hors du dépôt.
+
+La TWA n'est pas encore vérifiée : il faut publier `/.well-known/assetlinks.json` à la racine de `mikyfaz59.github.io`, avec l'empreinte SHA-256 du certificat utilisé pour signer l'application. Ajouter aussi l'empreinte du certificat Play App Signing pour la version distribuée par Google Play. Sans cette association, l'application s'ouvre avec la barre du navigateur. Tester sur un appareil Android la connexion Bluetooth, les commandes du tapis et les exports avant toute publication.
