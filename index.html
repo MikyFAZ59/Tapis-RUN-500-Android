@@ -363,7 +363,7 @@ body.history-detail #history{--bg:#e9eef0;--card:#fff;--ink:#14262e;--mut:#566a7
  #dashboard .program-summary .metric{padding:6px 2px}
  #dashboard .program-summary .metric span{font-size:11px}
  #dashboard .program-summary .metric strong{font-size:19px}
- #dashboard #previewPlot{height:auto;aspect-ratio:1000/540}
+ #dashboard #previewPlot{height:auto;aspect-ratio:1000/470}
  #dashboard #previewPlot svg{display:block;height:100%}
  .preview-card svg text,.result-chart svg text,.run-plot svg text{font-size:27px}
  .preview-legend,.result-legend,.legend{gap:6px 12px;font-size:12px}
@@ -379,11 +379,11 @@ body.history-detail #history{--bg:#e9eef0;--card:#fff;--ink:#14262e;--mut:#566a7
  body.running #run{flex:1;min-height:0;display:flex;flex-direction:column;gap:8px}
  body.running #run>section{margin:0;padding:clamp(8px,1.4vh,16px)}
  body.running #run .run-timer .big{font-size:clamp(48px,9vh,100px)}
- body.running #run .run-plot-card{flex:1 1 0;min-height:130px;display:flex;flex-direction:column}
+ body.running #run .run-plot-card{flex:0 0 auto;display:flex;flex-direction:column}
+ body.running #run .run-values,body.running #run .run-metrics{flex:1 1 0;min-height:0;align-content:center}
  body.running #run .run-plot-card h2{margin:0 0 4px;font-size:16px}
- body.running #run .run-plot-card #runPlot{flex:1;min-height:0;display:flex}
- body.running #run .run-plot-card svg{flex:1;min-height:0;height:100%;max-height:calc(100vw*.6);aspect-ratio:auto}
- body.running #run .run-plot-card{justify-content:center}
+ body.running #run .run-plot-card #runPlot{display:block}
+ body.running #run .run-plot-card svg{width:100%;height:auto;max-height:none;aspect-ratio:2/1}
  body.running #run .run-value strong{font-size:clamp(32px,5.5vh,64px)}
  body.running #run .run-value span{font-size:clamp(12px,2vh,19px)}
  body.running #run .run-values.next-step{padding:clamp(6px,1vh,14px)}
