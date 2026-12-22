@@ -70,3 +70,9 @@ La construction nécessite JDK 17 et les outils Android (SDK et plateforme API 3
 Le workflow manuel **Build Android debug** produit un APK de test en tant qu'artefact GitHub Actions, conservé 7 jours. Cet APK de développement n'est pas destiné au Play Store et sa signature est différente d'une signature de publication.
 
 Le site racine publie `/.well-known/assetlinks.json` avec l'empreinte du certificat de l'APK de test de l'exécution 49080172751. Une nouvelle compilation de test peut utiliser un autre certificat et nécessiter une mise à jour de cette empreinte. Pour la version distribuée par Google Play, ajouter l'empreinte du certificat Play App Signing. Sans association valide, l'application s'ouvre avec la barre du navigateur. L'association, la connexion Bluetooth, les commandes du tapis et les exports restent à vérifier sur un appareil Android avant toute publication.
+
+## Version Google Play
+
+Le workflow manuel **Build Android release** produit un bundle signé (`ClickRun-release`). Il nécessite deux secrets GitHub Actions : `KEYSTORE_BASE64` (clé PKCS12 d'alias `clickapps`, encodée en base64) et `KEYSTORE_PASSWORD`. Le numéro de version Android suit le numéro d'exécution du workflow.
+
+Politique de confidentialité : `https://mikyfaz59.github.io/Tapis-RUN-500-Android/confidentialite.html`.
