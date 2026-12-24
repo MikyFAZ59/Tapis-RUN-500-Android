@@ -29,7 +29,7 @@ Si la réponse Bluetooth à une commande de vitesse manque ou qu'une écriture �
 
 Les durées s'affichent en minutes et secondes, puis en heures, minutes et secondes à partir d'une heure.
 
-Sans tapis connecté, les démarrages auto et manuel affichent une simulation signalée à l'écran. Pour une séance programmée, la vitesse et la pente suivent le programme ; pour une séance libre, la vitesse choisie reste constante sauf si vous la modifiez dans l'écran de choix et la pente est de 0 %. La simulation n'envoie aucune commande, même si le tapis se reconnecte pendant l'aperçu. Elle n'est ni enregistrée dans l'historique ni exportable en TCX.
+Sans tapis connecté, les démarrages auto et manuel affichent une simulation signalée à l'écran. Pour une séance programmée, la vitesse et la pente suivent le programme ; pour une séance libre, la vitesse choisie reste constante sauf si vous la modifiez dans l'écran de choix et la pente est de 0 %. La simulation n'envoie aucune commande, même si le tapis se reconnecte pendant l'aperçu. Elle n'est pas enregistrée dans l'historique, mais elle peut être téléchargée ou partagée en TCX depuis le bilan ; le nom du fichier se termine alors par `-simulation`.
 
 ## Export et import des séances
 
