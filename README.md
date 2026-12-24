@@ -29,7 +29,7 @@ Si la réponse Bluetooth à une commande de vitesse manque ou qu'une écriture �
 
 Les durées s'affichent en minutes et secondes, puis en heures, minutes et secondes à partir d'une heure.
 
-Sans tapis connecté, les démarrages auto et manuel affichent une simulation signalée à l'écran. Pour une séance programmée, la vitesse et la pente suivent le programme ; pour une séance libre, la vitesse choisie reste constante sauf si vous la modifiez dans l'écran de choix et la pente est de 0 %. La simulation n'envoie aucune commande, même si le tapis se reconnecte pendant l'aperçu. Elle n'est pas enregistrée dans l'historique, mais elle peut être téléchargée ou partagée en TCX depuis le bilan ; le nom du fichier se termine alors par `-simulation`.
+Sans tapis connecté, les démarrages auto et manuel affichent une simulation signalée à l'écran. Pour une séance programmée, la vitesse et la pente suivent le programme ; pour une séance libre, la vitesse choisie reste constante sauf si vous la modifiez dans l'écran de choix et la pente est de 0 %. La simulation n'envoie aucune commande, même si le tapis se reconnecte pendant l'aperçu. Elle n'est pas enregistrée dans l'historique, mais elle peut être partagée en FIT ou en TCX depuis le bilan ; le nom du fichier se termine alors par `-simulation`.
 
 ## Export et import des séances
 
@@ -51,7 +51,7 @@ Au démarrage, aucune séance n'est sélectionnée. Un brouillon non enregistré
 
 Chaque séance terminée est enregistrée dans l'historique de cet appareil, sans synchronisation entre appareils. Les performances affichées en fin de séance et dans l'historique concernent uniquement les étapes **Effort** : durée et distance réalisées, allure et vitesse moyennes, fréquence cardiaque moyenne et maximale. La vitesse peut être estimée si le tapis ne transmet pas de mesure ; les valeurs cardiaques absentes sont indiquées par « — ». Le graphique et l'export TCX conservent la séance complète.
 
-Dans le bilan, **Partager** ouvre sur iPhone et iPad le menu de partage avec le fichier TCX, si le navigateur le permet, puis propose d’ouvrir la page d’import de Garmin Connect ou de Strava (l’appli Garmin Connect n’apparaît pas dans ce menu). Le bouton de téléchargement est alors masqué. Ailleurs, notamment sur Android où Chrome refuse de partager les fichiers TCX, le bouton télécharge le fichier puis propose d’ouvrir la page d’import de Strava ou de Garmin Connect.
+Dans le bilan, **Partager en FIT** ou **Partager en TCX** ouvre sur iPhone et iPad le menu de partage avec le fichier choisi, si le navigateur le permet, puis propose d’ouvrir la page d’import de Garmin Connect ou de Strava (l’appli Garmin Connect n’apparaît pas dans ce menu). Le bouton de téléchargement est alors masqué. Ailleurs, notamment sur Android où Chrome refuse de partager les fichiers FIT et TCX, le bouton télécharge le fichier puis propose d’ouvrir la page d’import de Strava ou de Garmin Connect.
 
 Les graphiques cardiaques utilisent une échelle démarrant à 80 bpm et se terminant 20 bpm au-dessus de la fréquence maximale relevée. Les titres colorés des axes identifient les courbes.
 
