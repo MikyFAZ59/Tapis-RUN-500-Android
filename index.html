@@ -2,7 +2,7 @@
 <html lang="fr" data-theme="dark">
 <head>
 <meta charset="utf-8">
-<title>ClickRun v2.12</title>
+<title>ClickRun v2.13</title>
 <meta name="claude:search" content="Application tablette de fractionné : séances XML, tapis Bluetooth FTMS, ceinture cardiaque Bluetooth, synthèse vocale et export TCX.">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#14262e">
@@ -264,6 +264,13 @@ body:not(.running):not(.ending) main{max-width:1240px}
 .effort-table th:first-child,.effort-table td:first-child{text-align:left}
 .effort-table th{color:var(--mut);font-size:13px}
 .effort-note{font-size:14px;color:var(--mut)}
+.scope-row{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-top:16px}
+.scope-row h3{margin:0}
+.scope-toggle{display:inline-flex;border:1px solid var(--line);border-radius:10px;overflow:hidden}
+.scope-toggle button{min-height:40px;padding:7px 14px;font-size:14px;border:0;border-radius:0;background:transparent;color:var(--mut)}
+.scope-toggle button[aria-pressed=true]{background:var(--speed);color:#fff;font-weight:600}
+.effort-table tr.step-other td{color:var(--mut)}
+.effort-table tfoot td{font-weight:700;border-top:2px solid var(--line)}
 .picker-footer{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:12px}
 .picker-actions{display:flex;flex-wrap:wrap;gap:8px}
 #importStatus{font-size:14px;color:var(--mut)}
@@ -540,7 +547,7 @@ body.history-detail #history{color:var(--ink)}
    </section>
   </div>
   <section class="history-entry"><div><h2>Historique des séances</h2><p>Retrouve tes séances et les performances de tes efforts sur cet appareil.</p></div><button id="openHistory">Voir l’historique</button></section>
-  <p class="version">Version 2.12</p>
+  <p class="version">Version 2.13</p>
  </div>
  <div id="programEditor" hidden>
   <section>
@@ -578,7 +585,7 @@ body.history-detail #history{color:var(--ink)}
 <div id="history" hidden>
  <section class="picker-section">
   <div class="picker-heading"><h2>Historique des séances</h2><span class="picker-count" id="historyCount"></span></div>
-  <p class="history-status">Séances enregistrées sur cet appareil. Pour les séances programmées, les performances concernent uniquement les efforts.</p>
+  <p class="history-status">Séances enregistrées sur cet appareil. Dans le détail, choisissez « Efforts uniquement » ou « Tout » pour les performances et le bilan par étape.</p>
   <p id="historyStatus" class="history-status" role="status" aria-live="polite"></p>
   <div id="historyList" class="history-list"></div>
   <button id="historyBack">Retour au programme</button>
@@ -628,7 +635,14 @@ body.history-detail #history{color:var(--ink)}
  <section class="end-card" id="endCard">
   <div class="end-heading"><h2>Séance terminée</h2><p id="resultName"></p></div>
   <p id="endControlStatus" role="alert"></p>
-  <h3 id="resultHeading">Performances des efforts</h3>
+  <h3 id="totalHeading">Séance entière</h3>
+  <div class="metrics result-metrics" id="totalMetrics">
+   <div class="metric"><span>Durée totale</span><strong id="totalTime"></strong></div>
+   <div class="metric"><span>Distance totale</span><strong id="totalDistance"></strong></div>
+   <div class="metric"><span>Dénivelé cumulé</span><strong id="totalClimb"></strong></div>
+  </div>
+  <div class="scope-row"><h3 id="resultHeading">Performances des efforts</h3>
+   <div class="scope-toggle" id="scopeToggle" role="group" aria-label="Étapes à afficher"><button type="button" id="scopeEfforts" aria-pressed="true">Efforts uniquement</button><button type="button" id="scopeAll" aria-pressed="false">Tout</button></div></div>
   <div class="metrics result-metrics">
    <div class="metric"><span id="resultTimeLabel">Temps d’effort</span><strong id="resultTime"></strong></div>
    <div class="metric"><span id="resultDistanceLabel">Distance d’effort</span><strong id="resultDistance"></strong></div>
@@ -641,8 +655,8 @@ body.history-detail #history{color:var(--ink)}
   <h3 id="effortHeading">Bilan par effort</h3>
   <p id="effortStatus" class="effort-note" role="status"></p>
   <div class="effort-table-wrap"><table class="effort-table" id="effortTable" hidden>
-   <thead><tr><th>Étape</th><th>Durée</th><th>Distance</th><th>Vitesse moy.</th><th>FC moy.</th><th>FC max.</th></tr></thead>
-   <tbody id="effortRows"></tbody>
+   <thead><tr><th>Étape</th><th>Durée</th><th>Distance</th><th>Vitesse moy.</th><th>D+</th><th>FC moy.</th><th>FC max.</th></tr></thead>
+   <tbody id="effortRows"></tbody><tfoot id="effortFoot"></tfoot>
   </table></div>
   <div class="result-chart"><h3>Profil de la séance</h3><label class="hr-toggle"><input id="showHr" type="checkbox"> Afficher la fréquence cardiaque</label><div id="resultPlot"></div>
    <p id="heartPlotStatus" role="status" style="text-align:center"></p>
@@ -1505,18 +1519,24 @@ async function savePendingHistory(){
 $('retryHistory').onclick=savePendingHistory;
 function effortStats(session){
  if(!Array.isArray(session.laps)||!session.laps.every(lap=>Object.hasOwn(lap,'type')))return null;
- const efforts=[];
+ const efforts=[],steps=[];
  session.laps.forEach((lap,index)=>{
-  if(lap.type!=='effort'||!(lap.T>0))return;
+  if(!(lap.T>0))return;
   const end=session.laps[index+1]?.from??session.pts.length;
   const rates=session.pts.slice(lap.from,end).filter(p=>!p.paused&&Number.isFinite(p.hr)&&p.hr>0).map(p=>p.hr);
-  efforts.push({duration:lap.T,distance:lap.D,rates})
+  let climb=Number.isFinite(lap.U)?lap.U:null;
+  if(climb===null){const first=session.pts[lap.from-1]?.e??0,last=session.pts[end-1]?.e;climb=Number.isFinite(last)&&Number.isFinite(first)?Math.max(0,last-first):null}
+  const step={type:lap.type,duration:lap.T,distance:lap.D,climb,rates};
+  steps.push(step);if(lap.type==='effort')efforts.push(step)
  });
- const duration=efforts.reduce((sum,e)=>sum+e.duration,0),distance=efforts.reduce((sum,e)=>sum+e.distance,0);
+ const sum=(list,key)=>list.reduce((total,item)=>total+(item[key]||0),0);
+ const duration=sum(efforts,'duration'),distance=sum(efforts,'distance'),climb=sum(efforts,'climb');
  const rates=efforts.flatMap(e=>e.rates);
- return {efforts,duration,distance,rates}
+ return {efforts,steps,duration,distance,climb,rates,
+  all:{duration:sum(steps,'duration'),distance:sum(steps,'distance'),climb:sum(steps,'climb'),rates:steps.flatMap(e=>e.rates)}}
 }
 const formatDistance=d=>(d/1000).toLocaleString('fr-FR',{minimumFractionDigits:2,maximumFractionDigits:2})+' km';
+const formatClimb=u=>Number.isFinite(u)?`D+ ${Math.round(u)} m`:'D+ —';
 const averageRate=rates=>rates.length?`${Math.round(rates.reduce((a,b)=>a+b,0)/rates.length)} bpm`:'—';
 const maximumRate=rates=>rates.length?`${rates.reduce((max,value)=>Math.max(max,value),0)} bpm`:'—';
 async function showHistory(){
@@ -1531,8 +1551,7 @@ async function showHistory(){
    const stats=effortStats(session),card=document.createElement('button');card.className='history-card';
    const title=document.createElement('strong'),date=document.createElement('span'),summary=document.createElement('small');
    title.textContent=session.name||'Séance';date.textContent=new Date(session.t0).toLocaleString('fr-FR',{dateStyle:'medium',timeStyle:'short'});
-   summary.textContent=session.free?`Séance libre · ${formatElapsed(session.T)} · ${formatDistance(session.D)}${session.missingSpeed?' (distance incomplète)':''} · FC moy. ${averageRate(stats?.rates||[])}`:stats&&stats.efforts.length?`${stats.efforts.length} effort${stats.efforts.length===1?'':'s'} · ${formatElapsed(stats.duration)} · ${formatDistance(stats.distance)} · FC moy. ${averageRate(stats.rates)}`:
-    stats?'Aucun effort enregistré':'Détail des efforts indisponible pour cette ancienne séance.';
+   summary.textContent=`${session.free?'Séance libre · ':''}${formatElapsed(session.T)} · ${formatDistance(session.D)}${session.missingSpeed?' (incomplète)':''} · ${formatClimb(session.U)}`;
    card.setAttribute('aria-pressed','false');
    card.append(title,date,summary);card.onclick=()=>{
     $('historyList').querySelectorAll('button').forEach(button=>button.setAttribute('aria-pressed','false'));
@@ -1652,6 +1671,7 @@ function drawPreviewPlot(){
 }
 ['previewElevation','previewGrade'].forEach(id=>$(id).onchange=drawPreviewPlot);
 document.querySelector('#showHr').onchange=()=>{if(result)drawResultPlot(result)};
+let scopeAll=false;
 function showEnd(){
  view('end');$('msg').textContent='';
  $('dl').hidden=canShareFiles();$('shareLinks').hidden=true;
@@ -1659,39 +1679,55 @@ function showEnd(){
  if(resultFromHistory)$('endControlStatus').textContent='';
  if(resultFromHistory){$('history').hidden=false;document.body.classList.add('history-detail')}
  const stats=effortStats(result),hasEfforts=!!stats?.efforts.length;
- const averagePace=hasEfforts&&stats.distance>0&&!result.missingSpeed?stats.duration/(stats.distance/1000):0;
- $('resultHeading').textContent=result.free?'Bilan de la séance':'Performances des efforts';
- $('resultTimeLabel').textContent=result.free?'Durée totale':'Temps d’effort';
- $('resultDistanceLabel').textContent=result.free?'Distance totale':'Distance d’effort';
+ $('totalTime').textContent=Number.isFinite(result.T)?formatElapsed(result.T):'—';
+ $('totalDistance').textContent=Number.isFinite(result.D)?formatDistance(result.D)+(result.missingSpeed?' (incomplète)':''):'—';
+ $('totalClimb').textContent=Number.isFinite(result.U)?`${Math.round(result.U)} m${result.missingIncline?' (incomplet)':''}`:'—';
+ $('totalHeading').hidden=$('totalMetrics').hidden=!!result.free;
+ $('scopeToggle').hidden=!!result.free||!stats;
+ const scope=!result.free&&stats&&scopeAll?stats.all:stats;
+ const scopeLabel=scope===stats?.all?'toutes les étapes':'les étapes Effort';
+ $('scopeEfforts').setAttribute('aria-pressed',String(!scopeAll));$('scopeAll').setAttribute('aria-pressed',String(scopeAll));
+ const shown=result.free?stats:scope,hasShown=result.free?hasEfforts:!!stats&&(scopeAll?stats.steps.length>0:hasEfforts);
+ const averagePace=hasShown&&shown.distance>0&&!result.missingSpeed?shown.duration/(shown.distance/1000):0;
+ $('resultHeading').textContent=result.free?'Bilan de la séance':scopeAll?'Performances de toutes les étapes':'Performances des efforts';
+ $('resultTimeLabel').textContent=result.free?'Durée totale':scopeAll?'Durée':'Temps d’effort';
+ $('resultDistanceLabel').textContent=result.free?'Distance totale':scopeAll?'Distance':'Distance d’effort';
  $('effortHeading').hidden=!!result.free;
  $('freeAvgSpeedMetric').hidden=$('freeElevationMetric').hidden=!result.free;
  $('freeAvgSpeed').textContent=result.free&&result.T>0&&!result.missingSpeed?`${(result.D/result.T*3.6).toLocaleString('fr-FR',{minimumFractionDigits:1,maximumFractionDigits:1})} km/h`:'—';
  $('freeElevation').textContent=result.free&&Number.isFinite(result.U)?`${Math.round(result.U)} m${result.missingIncline?' (incomplet)':''}`:'—';
  $('resultName').textContent=`${result.name||'Séance'} · ${new Date(result.t0).toLocaleDateString('fr-FR')}`;
- $('resultTime').textContent=hasEfforts?formatElapsed(stats.duration):'—';
- $('resultDistance').textContent=hasEfforts?formatDistance(stats.distance):'—';
+ $('resultTime').textContent=hasShown?formatElapsed(shown.duration):'—';
+ $('resultDistance').textContent=hasShown?formatDistance(shown.distance):'—';
  $('resultAvgPace').textContent=averagePace?mmss(averagePace)+' /km':'—';
- $('resultAvgHeartRate').textContent=hasEfforts?averageRate(stats.rates):'—';
- $('resultMaxHeartRate').textContent=hasEfforts?maximumRate(stats.rates):'—';
- $('effortStatus').textContent=result.free?(result.missingSpeed?'La vitesse a été interrompue : distance incomplète et allure moyenne indisponible.':'')+(result.missingIncline?' Le dénivelé est incomplet car les mesures de vitesse ou de pente manquent.':''):
-  !stats?'Le type des étapes n’a pas été enregistré pour cette ancienne séance. Le bilan par effort est indisponible.':
-  !hasEfforts?'Aucun effort réalisé dans cette séance.':'Les valeurs affichées concernent uniquement les étapes Effort. La vitesse peut être estimée si le tapis ne transmet pas de mesure.';
- $('effortTable').hidden=!hasEfforts||!!result.free;$('effortRows').innerHTML='';
- if(hasEfforts&&!result.free)stats.efforts.forEach((effort,index)=>{
-  const row=document.createElement('tr');
-  [`Effort ${index+1}`,formatElapsed(effort.duration),formatDistance(effort.distance),
-   `${(effort.distance/effort.duration*3.6).toLocaleString('fr-FR',{minimumFractionDigits:1,maximumFractionDigits:1})} km/h`,
-   averageRate(effort.rates),maximumRate(effort.rates)].forEach(value=>{
-    const cell=document.createElement('td');cell.textContent=value;row.append(cell)
-   });
-  $('effortRows').append(row)
+ $('resultAvgHeartRate').textContent=hasShown?averageRate(shown.rates):'—';
+ $('resultMaxHeartRate').textContent=hasShown?maximumRate(shown.rates):'—';
+  $('effortStatus').textContent=result.free?(result.missingSpeed?'La vitesse a été interrompue : distance incomplète et allure moyenne indisponible.':'')+(result.missingIncline?' Le dénivelé est incomplet car les mesures de vitesse ou de pente manquent.':''):
+  !stats?'Le type des étapes n’a pas été enregistré pour cette ancienne séance. Le bilan par étape est indisponible.':
+  !hasShown?'Aucune étape réalisée dans cette séance.':`Les valeurs affichées concernent ${scopeLabel}. La vitesse peut être estimée si le tapis ne transmet pas de mesure.`;
+ const rowsToShow=!stats||result.free?[]:scopeAll?stats.steps:stats.efforts;
+ $('effortTable').hidden=!rowsToShow.length;$('effortRows').innerHTML='';$('effortFoot').innerHTML='';
+ const speedText=(distance,duration)=>`${(distance/duration*3.6).toLocaleString('fr-FR',{minimumFractionDigits:1,maximumFractionDigits:1})} km/h`;
+ const climbText=u=>Number.isFinite(u)?`${Math.round(u)} m`:'—';
+ const addRow=(parent,values,className)=>{const row=document.createElement('tr');if(className)row.className=className;values.forEach(value=>{const cell=document.createElement('td');cell.textContent=value;row.append(cell)});parent.append(row)};
+ const counters={};
+ rowsToShow.forEach(step=>{
+  counters[step.type]=(counters[step.type]||0)+1;
+  const label=step.type==='effort'?`Effort ${counters.effort}`:`${stepTypes[step.type]||'Étape'}${(counters[step.type]>1||rowsToShow.filter(x=>x.type===step.type).length>1)?` ${counters[step.type]}`:''}`;
+  addRow($('effortRows'),[label,formatElapsed(step.duration),formatDistance(step.distance),speedText(step.distance,step.duration),climbText(step.climb),averageRate(step.rates),maximumRate(step.rates)],step.type==='effort'?'':'step-other')
  });
+ if(rowsToShow.length>1){
+  const total=scope;
+  addRow($('effortFoot'),['Total',formatElapsed(total.duration),formatDistance(total.distance),speedText(total.distance,total.duration),climbText(total.climb),averageRate(total.rates),maximumRate(total.rates)])
+ }
  $('back').textContent=resultFromHistory?'Retour à l’historique':'Retour au programme';
  $('deleteHistory').hidden=!resultFromHistory;
  $('retryHistory').hidden=!pendingHistoryResult;
  $('historySaveStatus').textContent=pendingHistoryResult?'Séance en attente d’enregistrement dans l’historique.':'';
  drawResultPlot(result)
 }
+$('scopeEfforts').onclick=()=>{scopeAll=false;showEnd()};
+$('scopeAll').onclick=()=>{scopeAll=true;showEnd()};
 $('back').onclick=()=>{if(resultFromHistory)showHistory();else view('edit')};
 function tcx(r){
  const iso=t=>new Date(t).toISOString(),[la,lo]=r.pos.split(',').map(Number),R=400/(2*Math.PI);
