@@ -72,3 +72,7 @@ La construction nécessite JDK 17 et les outils Android (SDK et plateforme API 3
 Le workflow manuel **Build Android debug** produit un APK de test en tant qu'artefact GitHub Actions, conservé 7 jours. Cet APK de développement n'est pas destiné au Play Store et sa signature est différente d'une signature de publication.
 
 Le site racine publie `/.well-known/assetlinks.json` avec l'empreinte du certificat de l'APK de test de l'exécution 49080172751. Une nouvelle compilation de test peut utiliser un autre certificat et nécessiter une mise à jour de cette empreinte. Pour la version distribuée par Google Play, ajouter l'empreinte du certificat Play App Signing. Sans association valide, l'application s'ouvre avec la barre du navigateur. L'association, la connexion Bluetooth, les commandes du tapis et les exports restent à vérifier sur un appareil Android avant toute publication.
+
+## Export et dénivelé
+
+Les fichiers TCX et FIT ne contiennent plus de position GPS par défaut : Garmin Connect conserve ainsi l'altitude calculée par l'application (pente × distance) et affiche le bon dénivelé positif. La case « piste virtuelle », décochée par défaut, fait remplacer l'altitude par celle de la carte (plate) et fausse le dénivelé. Le FIT renseigne le dénivelé positif de chaque tour.
