@@ -76,3 +76,7 @@ Le site racine publie `/.well-known/assetlinks.json` avec l'empreinte du certifi
 ## Export et dénivelé
 
 Les fichiers TCX et FIT ne contiennent plus de position GPS par défaut : Garmin Connect conserve ainsi l'altitude calculée par l'application (pente × distance) et affiche le bon dénivelé positif. La case « piste virtuelle », décochée par défaut, fait remplacer l'altitude par celle de la carte (plate) et fausse le dénivelé. Le FIT renseigne le dénivelé positif de chaque tour.
+
+## Profils et zones de fréquence cardiaque
+
+Le bouton « Profil » de l’accueil ouvre l’écran des profils : nom, FC max et fin de chacune des 5 zones (échauffement, facile, tempo, seuil, max), avec les couleurs Garmin (blanc, bleu, vert, orange, rouge). Une case permet de choisir le profil appliqué à chaque démarrage ; le profil « Invité » n’est jamais conservé. La couleur de la zone est reprise sur le chiffre de FC pendant la séance, sur la courbe en direct et sur la courbe du bilan. Les courbes sont lissées (lissage exponentiel) ; les mesures brutes restent celles exportées en TCX et FIT.

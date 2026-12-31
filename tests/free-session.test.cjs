@@ -12,6 +12,7 @@ const startFree = html.slice(html.indexOf('function freeControlCommand('), html.
 const startProgram = html.slice(html.indexOf('function startSession('), html.indexOf("$('start').onclick="));
 const finishSession = html.slice(html.indexOf('function finish(){'), html.indexOf('function openHistoryDb(){'));
 const plotResult = html.slice(html.indexOf('function resultPoints('), html.indexOf('function drawPreviewPlot(){'));
+const profilesLogic = html.slice(html.indexOf('// profils : logique'), html.indexOf('// fin de la logique des profils'));
 const timeFormatting = html.slice(html.indexOf('const mmss='), html.indexOf('const pace='));
 
 test('formats elapsed time in hours from one hour onward', () => {
@@ -273,17 +274,17 @@ test('free-session chart uses a taller plot and a fixed 80 bpm minimum with 20 b
   window:{matchMedia:()=>({matches:false})},
   matchMedia:()=>({matches:false,addEventListener(){}})
  });
- vm.runInContext(timeFormatting + plotResult, context);
+ vm.runInContext(profilesLogic + timeFormatting + plotResult, context);
  const chart = (rates) => {
   context.testResult = {free:true,T:10,pts:rates.map((hr,i)=>({elapsed:i*10,v:2,e:0,hr}))};
   vm.runInContext("drawResultPlot(testResult,'runPlot',true)", context);
   return elements.get('runPlot').innerHTML;
  };
- let svg=chart([100,120]);
+ let svg=chart([100,100]);
  assert.match(svg, /viewBox="0 0 1070 600"/);
  let labels=[...svg.matchAll(/fill="var\(--plot-heart\)">(\d+)<\/text>/g)].map(match=>Number(match[1]));
- assert.deepEqual(labels, [80,95,110,125,140]);
- svg=chart([52,190]);
+ assert.deepEqual(labels, [80,90,100,110,120]);
+ svg=chart([190,190]);
  labels=[...svg.matchAll(/fill="var\(--plot-heart\)">(\d+)<\/text>/g)].map(match=>Number(match[1]));
  assert.equal(labels[0], 80);
  assert.equal(labels.at(-1), 210);
@@ -302,7 +303,7 @@ test('session summary uses the same fixed heart-rate scale as the live graph', (
   window:{matchMedia:()=>({matches:false})},
   matchMedia:()=>({matches:false,addEventListener(){}})
  });
- vm.runInContext(timeFormatting + plotResult, context);
+ vm.runInContext(profilesLogic + timeFormatting + plotResult, context);
  const chart = (points, showHeartRate = true) => {
   context.testResult = {T:40,pts:points.map((point,i)=>({elapsed:i*10,v:2,e:0,...point}))};
   context.showHeartRate = showHeartRate;
@@ -370,7 +371,7 @@ test('finishing a simulation does not stop a treadmill or save a result', () => 
   clearInterval(){}, voicePause(){}, stopTreadmill(){calls.push('stop')},
   showEnd(){calls.push('show')}, savePendingHistory(){calls.push('save')}
  });
- vm.runInContext(finishSession, context);
+ vm.runInContext(profilesLogic + finishSession, context);
  vm.runInContext('finish()', context);
  assert.deepEqual(calls, ['show']);
  assert.equal(context.pendingHistoryResult, null);
