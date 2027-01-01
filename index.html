@@ -657,7 +657,7 @@ body.running #run.seg-shift .run-timer,body.running #run.seg-shift .current-valu
    <div class="connection-device"><button id="bt">Connecter le tapis</button><button id="btIndicator" class="connection-dot" aria-label="État du tapis : Tapis non connecté" title="Tapis non connecté"></button><p id="bts" class="visually-hidden" role="status">Tapis non connecté</p></div>
    <div class="connection-device"><button id="hrConnect">Connecter le capteur cardio</button><button id="hrIndicator" class="connection-dot" aria-label="État du capteur cardio : Capteur cardio non connecté" title="Capteur cardio non connecté"></button><p id="hrStatus" class="visually-hidden" role="status">Capteur cardio non connecté</p></div>
    <div class="connection-device"><button id="profileButton" aria-label="Choisir ou modifier le profil">Profil</button></div>
-   <span class="version" id="appVersion">Version 2.34</span>
+   <span class="version" id="appVersion">Version 2.35</span>
    <button id="homeFullscreen" class="home-fullscreen">⛶ &nbsp;Plein écran</button>
   </section>
   <div class="dashboard-grid">
@@ -1845,7 +1845,7 @@ function draw(){
  $('next').textContent=n?`Ensuite : ${n.name}`:'Dernière étape';
  const remain=Math.ceil(p.t-S.el),soon=!!n&&p.t>12&&remain<=10;
  $('run').classList.toggle('phase-soon',soon);
- if(S.seg!==S.k){if(S.seg!==undefined){const r=$('run');r.classList.remove('seg-shift');void r.offsetWidth;r.classList.add('seg-shift')}S.seg=S.k}
+ if(S.seg!==S.k){if(S.seg!==undefined){const r=$('run');r.classList.remove('seg-shift');void r.offsetWidth;r.classList.add('seg-shift');clearTimeout(S.shiftTimer);S.shiftTimer=setTimeout(()=>r.classList.remove('seg-shift'),700)}S.seg=S.k}
  if(soon){$('nextTimer').textContent=formatElapsed(n.t).padStart(5,'0');$('nextBadge').textContent=`Commence dans ${Math.max(remain,0)} s`}
  $('nextStep').classList.toggle('is-last',!n);
  $('nextValues').hidden=!n;
