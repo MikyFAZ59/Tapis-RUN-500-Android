@@ -92,3 +92,7 @@ Le segment en cours s'affiche en grand (chrono, valeurs cibles), le segment suiv
 ## Type de séance
 
 Chaque séance a un type, choisi dans l'éditeur : Endurance, Fractionné, Côte, Seuil, Récupération ou Autre (par défaut). Sa couleur et son nom s'affichent sur la carte de la séance. Il est conservé dans l'export et l'import XML.
+
+## Sauvegarde, récupération et copie
+
+Sur l'accueil, **Sauvegarde** crée un fichier JSON avec les séances, l'historique et les profils (photos comprises), à conserver hors de la tablette. **Restaurer une sauvegarde** ajoute ce qui manque sans rien remplacer. Pendant une séance réelle, une copie de secours est enregistrée toutes les 10 secondes ; si l'application s'arrête, elle propose au redémarrage d'enregistrer la séance interrompue dans l'historique (elle ne relance pas l'appareil). **Dupliquer** copie la séance sélectionnée et ouvre la copie dans l'éditeur.
