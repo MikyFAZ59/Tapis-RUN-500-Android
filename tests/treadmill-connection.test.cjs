@@ -5,7 +5,7 @@ const vm = require('node:vm');
 const path = require('node:path');
 
 const html = fs.readFileSync(path.join(__dirname, '../index.html'), 'utf8');
-const source = html.slice(html.indexOf('let cp=null,M=null,Q=Promise.resolve();'), html.indexOf('function heartRateData'));
+const source = html.slice(html.indexOf('let cp=null,M=null,Q=Promise.resolve();'), html.indexOf('// profils : logique'));
 const flush = () => new Promise(resolve => setImmediate(resolve));
 
 function device(id, failures = 0) {
@@ -36,11 +36,11 @@ function device(id, failures = 0) {
 }
 
 function harness({id = null, devices = [], bluetooth = {}, storageFails = false} = {}) {
- const elements = {bt: {}, bts: {}, ctl: {checked: true}};
+ const elements = new Proxy({bt: {}, bts: {}, ctl: {checked: true}},{get:(t,k)=>(t[k]??={},t[k].classList??={toggle(){},add(){},remove(){}},t[k].setAttribute??=()=>{},t[k])});
  const timers = new Map();
  let nextTimer = 0;
- const storage = new Map(id ? [['treadmillDeviceId', id]] : []);
- const context = vm.createContext({
+ const storage = new Map(id ? [['clickrun:treadmillDeviceId', id]] : []);
+ const context = vm.createContext({S:null,
   $: id => elements[id],
   navigator: {bluetooth: {async getDevices() { return devices; }, ...bluetooth}},
   localStorage: {
@@ -88,7 +88,7 @@ test('requires a first manual selection and remembers it even if connection fail
  h.start();
  assert.match(h.elements.bts.textContent, /première fois/);
  await h.click();
- assert.equal(h.storage.get('treadmillDeviceId'), 'treadmill');
+ assert.equal(h.storage.get('clickrun:treadmillDeviceId'), 'treadmill');
  assert.equal(h.timers.size, 1);
  await h.retry();
  assert.match(h.elements.bts.textContent, /Connecté à treadmill/);
