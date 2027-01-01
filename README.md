@@ -88,3 +88,7 @@ Chaque profil enregistré peut avoir une **photo** : on la choisit dans la galer
 ## Séance pilotée : segments
 
 Le segment en cours s'affiche en grand (chrono, valeurs cibles), le segment suivant en petit. À 10 secondes de la fin, le segment en cours devient petit avec son temps restant, et le suivant passe en grand en clignotant avec « Commence dans N s ». Au changement de segment, tout remonte et le nouveau segment suivant apparaît en bas. Les segments de 12 secondes ou moins gardent l'affichage normal.
+
+## Type de séance
+
+Chaque séance a un type, choisi dans l'éditeur : Endurance, Fractionné, Côte, Seuil, Récupération ou Autre (par défaut). Sa couleur et son nom s'affichent sur la carte de la séance. Il est conservé dans l'export et l'import XML.
