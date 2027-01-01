@@ -2,7 +2,7 @@
 <html lang="fr" data-theme="dark">
 <head>
 <meta charset="utf-8">
-<title>ClickRun v2.26</title>
+<title>ClickRun v2.27</title>
 <meta name="claude:search" content="Application tablette de fractionné : séances XML, tapis Bluetooth FTMS, ceinture cardiaque Bluetooth, synthèse vocale et export TCX.">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#14262e">
@@ -60,6 +60,16 @@ html:fullscreen .home-fullscreen{display:none!important}
 #dashboard .preview-actions #startManual small{color:#e3f3fb}
 #dashboard #openHistory{background:var(--hman);color:#fff;border:0}
 #dashboard .picker-actions #exportXml{background:transparent;color:var(--speed)}
+/* Accueil : la page occupe exactement la hauteur de l'écran (sans défilement), quelle que soit la hauteur réelle */
+@media(min-width:851px) and (min-height:500px) and (orientation:landscape){
+ body:not(.running):not(.ending) main:has(#edit:not([hidden]) #dashboard:not([hidden])){height:100dvh;display:flex;flex-direction:column;padding-bottom:10px}
+ body:not(.running):not(.ending) main:has(#edit:not([hidden]) #dashboard:not([hidden])) #edit{flex:1;min-height:0;display:flex;flex-direction:column}
+ #dashboard{flex:1;min-height:0;display:flex;flex-direction:column}
+ #dashboard .dashboard-grid{flex:1 1 0;min-height:0;height:auto}
+ #dashboard .connection-bar,#dashboard .history-entry{flex:none;margin-bottom:0}
+ #dashboard .connection-bar{margin-bottom:12px}
+ #dashboard .dashboard-grid{margin-bottom:12px}
+}
 /* Même thème bleu sur toutes les pages */
 body:not(.running):not(.ending) section{background:var(--hpanel);border:1px solid var(--hdiv)}
 body:not(.running):not(.ending) button:not(.connection-dot){background:rgba(29,184,232,.14);border-color:rgba(29,184,232,.45)}
@@ -582,7 +592,7 @@ body.history-detail #history{color:var(--ink)}
    <div class="connection-device"><button id="bt">Connecter le tapis</button><button id="btIndicator" class="connection-dot" aria-label="État du tapis : Tapis non connecté" title="Tapis non connecté"></button><p id="bts" class="visually-hidden" role="status">Tapis non connecté</p></div>
    <div class="connection-device"><button id="hrConnect">Connecter le capteur cardio</button><button id="hrIndicator" class="connection-dot" aria-label="État du capteur cardio : Capteur cardio non connecté" title="Capteur cardio non connecté"></button><p id="hrStatus" class="visually-hidden" role="status">Capteur cardio non connecté</p></div>
    <div class="connection-device"><button id="profileButton" aria-label="Choisir ou modifier le profil">Profil</button></div>
-   <span class="version" id="appVersion">Version 2.26</span>
+   <span class="version" id="appVersion">Version 2.27</span>
    <button id="homeFullscreen" class="home-fullscreen">⛶ &nbsp;Plein écran</button>
   </section>
   <div class="dashboard-grid">
