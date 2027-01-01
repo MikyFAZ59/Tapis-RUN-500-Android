@@ -2,7 +2,7 @@
 <html lang="fr" data-theme="dark">
 <head>
 <meta charset="utf-8">
-<title>ClickRun v2.24</title>
+<title>ClickRun v2.25</title>
 <meta name="claude:search" content="Application tablette de fractionné : séances XML, tapis Bluetooth FTMS, ceinture cardiaque Bluetooth, synthèse vocale et export TCX.">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#14262e">
@@ -211,7 +211,8 @@ svg{width:100%;height:110px;display:block}
 .preview-actions #startManual{background:var(--bg);font-size:15px}
 .preview-actions strong,.preview-actions small{display:block}
 .preview-actions small{margin-top:3px;font-size:11px;font-weight:500;line-height:1.25}
-.version{text-align:right;font-size:10px;color:var(--mut);margin:2px 3px 0}
+.version{text-align:right;font-size:12px;color:var(--mut);margin:2px 3px 0}
+.connection-bar .version{margin:0 6px;white-space:nowrap;align-self:center}
 .home-status:empty{display:none}
 .home-status{margin:8px 0;color:var(--mut);font-size:14px}
 .countdown-overlay{position:fixed;inset:0;z-index:1000;background:rgba(0,0,0,.8);display:grid;place-items:center;padding:20px}
@@ -254,7 +255,7 @@ body:not(.running):not(.ending) main{max-width:1240px}
  #dashboard .picker-actions button,#dashboard .picker-actions .picker-import{font-size:11px}
 }
 @media(min-width:851px) and (min-height:500px) and (orientation:landscape){
- #dashboard .dashboard-grid{height:calc(100dvh - 268px);min-height:350px}
+ #dashboard .dashboard-grid{height:calc(100dvh - 250px);min-height:350px}
  #dashboard .dashboard-grid>section{margin:0;min-height:0;overflow:auto}
  #dashboard .picker-section{display:flex;flex-direction:column}
  #dashboard .training-grid{overflow:auto;align-content:start;min-height:0;flex:1 1 0}
@@ -269,7 +270,7 @@ body:not(.running):not(.ending) main{max-width:1240px}
 @media(min-width:851px) and (min-height:500px) and (orientation:landscape){
  #dashboard .connection-bar{padding:8px}
  #dashboard .connection-device{padding:4px}
- #dashboard .dashboard-grid{height:calc(100dvh - 232px)}
+ #dashboard .dashboard-grid{height:calc(100dvh - 214px)}
  #dashboard .dashboard-grid>section{padding:10px}
  #dashboard #previewPlot{min-height:clamp(100px,calc(100dvh - 525px),400px)}
  #dashboard .program-summary .metric{padding:4px}
@@ -280,7 +281,7 @@ body:not(.running):not(.ending) main{max-width:1240px}
  #dashboard .history-entry{padding:8px;margin-bottom:4px}
 }
 @media(min-width:600px) and (max-width:850px) and (min-height:900px) and (orientation:portrait){
- #dashboard .dashboard-grid{height:calc(100dvh - 268px);grid-template-rows:minmax(0,.8fr) minmax(0,1.2fr)}
+ #dashboard .dashboard-grid{height:calc(100dvh - 250px);grid-template-rows:minmax(0,.8fr) minmax(0,1.2fr)}
  #dashboard .dashboard-grid>section{margin:0;min-height:0;overflow:auto}
  #dashboard .picker-section{display:flex;flex-direction:column}
  #dashboard .training-grid{overflow:auto;align-content:start;min-height:0;flex:1 1 0}
@@ -579,6 +580,7 @@ body.history-detail #history{color:var(--ink)}
    <div class="connection-device"><button id="bt">Connecter le tapis</button><button id="btIndicator" class="connection-dot" aria-label="État du tapis : Tapis non connecté" title="Tapis non connecté"></button><p id="bts" class="visually-hidden" role="status">Tapis non connecté</p></div>
    <div class="connection-device"><button id="hrConnect">Connecter le capteur cardio</button><button id="hrIndicator" class="connection-dot" aria-label="État du capteur cardio : Capteur cardio non connecté" title="Capteur cardio non connecté"></button><p id="hrStatus" class="visually-hidden" role="status">Capteur cardio non connecté</p></div>
    <div class="connection-device"><button id="profileButton" aria-label="Choisir ou modifier le profil">Profil</button></div>
+   <span class="version" id="appVersion">Version 2.25</span>
    <button id="homeFullscreen" class="home-fullscreen">⛶ &nbsp;Plein écran</button>
   </section>
   <div class="dashboard-grid">
@@ -633,7 +635,6 @@ body.history-detail #history{color:var(--ink)}
    </section>
   </div>
   <section class="history-entry"><div><h2>Historique des séances</h2><p>Retrouve tes séances et les performances de tes efforts sur cet appareil.</p></div><button id="openHistory">Voir l’historique</button></section>
-  <p class="version">Version 2.24</p>
  </div>
  <div id="programEditor" hidden>
   <section>
