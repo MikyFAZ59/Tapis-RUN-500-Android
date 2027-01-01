@@ -1,4 +1,4 @@
-const CACHE_NAME = 'clickrun-pwa-v30';
+const CACHE_NAME = 'clickrun-pwa-v31';
 const APP_SHELL = [
   './',
   './index.html',
