@@ -5,7 +5,7 @@ Projet indépendant de Tapis-RUN-500 pour les séances de fractionné sur tapis 
 
 Le dépôt contient une PWA installable déployée sur GitHub Pages : `https://mikyfaz59.github.io/Tapis-RUN-500-Android/`.
 
-ClickRun utilise son propre stockage sur cet appareil, séparé de Tapis-RUN-500 : les séances, brouillons et historiques ne sont pas synchronisés. Pour transférer un programme, exportez-le au format XML depuis l'autre application puis importez-le dans ClickRun.
+ClickRun utilise son propre stockage sur cet appareil, séparé de Tapis-RUN-500 : les séances et historiques ne sont pas synchronisés. Pour transférer un programme, exportez-le au format XML depuis l'autre application puis importez-le dans ClickRun.
 
 Sur la tablette Honor Pad 10, ouvrez cette adresse dans Chrome, puis choisissez **Installer l’application** sur la page ou **⋮ > Installer l’application** dans le menu du navigateur. L’installation nécessite la connexion HTTPS et le navigateur Chrome; l’application pourra ensuite être lancée depuis l’écran d’accueil en plein écran.
 
@@ -45,7 +45,7 @@ Pendant la course, la fréquence cardiaque se trace en rouge en temps réel sur 
 
 Dans l'éditeur, le panneau **Programme** regroupe les étapes et l'ajout d'intervalles. Le bouton de démarrage se trouve sous la visualisation de la séance. Les annonces vocales et la piste virtuelle se règlent dans **Paramètres de séance** ; les annonces sont programmées 10 secondes avant le prochain segment par défaut.
 
-Au démarrage, aucune séance n'est sélectionnée. Un brouillon non enregistré reste disponible via **Reprendre le brouillon** ; il peut aussi être conservé en désélectionnant une séance modifiée. Les modifications du programme doivent être enregistrées pour mettre à jour la séance dans la bibliothèque.
+Au démarrage, aucune séance n'est sélectionnée. Il n'y a plus de brouillon : si vous quittez l'éditeur (**Retour à l'accueil**) ou désélectionnez une séance alors que des modifications ne sont pas enregistrées, l'application demande confirmation avant de les abandonner. Les modifications du programme doivent être enregistrées pour mettre à jour la séance dans la bibliothèque.
 
 ## Historique et bilan des efforts
 
@@ -83,3 +83,8 @@ Le bouton « Profil » de l’accueil ouvre l’écran des profils : nom, FC max
 
 
 Chaque profil enregistré peut avoir une **photo** : on la choisit dans la galerie ou on la prend avec l’appareil photo de la tablette (bouton « Selfie » pour la caméra frontale). Elle est recadrée en carré, réduite à 256 px et conservée uniquement sur l’appareil, avec le profil. Sans photo, l’initiale du nom s’affiche sur une pastille colorée. La photo apparaît dans la liste des profils, dans l’éditeur et sur le bouton « Profil » de l’accueil ; le profil « Invité » n’en a pas.
+
+
+## Séance pilotée : segments
+
+Le segment en cours s'affiche en grand (chrono, valeurs cibles), le segment suivant en petit. À 10 secondes de la fin, le segment en cours devient petit avec son temps restant, et le suivant passe en grand en clignotant avec « Commence dans N s ». Au changement de segment, tout remonte et le nouveau segment suivant apparaît en bas. Les segments de 12 secondes ou moins gardent l'affichage normal.
