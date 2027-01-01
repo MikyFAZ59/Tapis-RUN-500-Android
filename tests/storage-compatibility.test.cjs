@@ -6,27 +6,23 @@ const vm = require('node:vm');
 
 const html = fs.readFileSync(path.join(__dirname, '../index.html'), 'utf8');
 const load = html.slice(html.indexOf('const load='), html.indexOf('const sec='));
-const persist = html.slice(html.indexOf('function persistDraft(){'), html.indexOf('function mayLeaveEditor(){'));
+const persist = html.slice(html.indexOf('function persistLibrary('), html.indexOf('function mayLeaveEditor(){'));
 const history = html.slice(html.indexOf('function openHistoryDb(){'), html.indexOf('async function historyOperation('));
 
-test('existing ClickRun library and draft remain separate from the other application', () => {
+test('existing ClickRun library remains separate from the other application', () => {
  const steps = [{name:'Effort',d:'1:00',s:10,i:2}];
- const library = {'Séance':steps}, draft = {name:'Brouillon',selectedName:null,steps};
+ const library = {'Séance':steps};
  const storage = new Map([
   ['clickrun:lib',JSON.stringify(library)],
-  ['clickrun:trainingDraft',JSON.stringify(draft)],
   ['lib',JSON.stringify({'Autre':steps})]
  ]);
  const context = vm.createContext({
   localStorage:{getItem:key=>storage.get(key) ?? null, setItem:(key,value)=>storage.set(key,value)},
-  structuredClone, prog:steps, selectedName:null, pendingDraft:null, draftStorageError:false, lib:{},
+  structuredClone, prog:steps, selectedName:null, lib:{},
   $:id=>id==='name'?{value:'Nouveau brouillon'}:{hidden:true,textContent:''}
  });
  vm.runInContext(load+persist, context);
  assert.deepEqual(JSON.parse(vm.runInContext("JSON.stringify(load('lib',{}))", context)), library);
- assert.deepEqual(JSON.parse(vm.runInContext("JSON.stringify(load('trainingDraft',null))", context)), draft);
- assert.equal(vm.runInContext('persistDraft()', context), true);
- assert.equal(JSON.parse(storage.get('clickrun:trainingDraft')).name, 'Nouveau brouillon');
  assert.equal(vm.runInContext('persistLibrary({"Séance":prog})', context), true);
  assert.deepEqual(JSON.parse(storage.get('lib')), {'Autre':steps});
 });
