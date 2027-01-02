@@ -1,3 +1,4 @@
+const withUnits=require('./with-units.js');
 const {test} = require('node:test');
 const assert = require('node:assert/strict');
 const fs = require('node:fs');
@@ -16,11 +17,11 @@ test('existing ClickRun library remains separate from the other application', ()
   ['clickrun:lib',JSON.stringify(library)],
   ['lib',JSON.stringify({'Autre':steps})]
  ]);
- const context = vm.createContext({
+ const context = withUnits(vm.createContext({
   localStorage:{getItem:key=>storage.get(key) ?? null, setItem:(key,value)=>storage.set(key,value)},
   structuredClone, prog:steps, selectedName:null, lib:{},
   $:id=>id==='name'?{value:'Nouveau brouillon'}:{hidden:true,textContent:''}
- });
+ }));
  vm.runInContext(load+persist, context);
  assert.deepEqual(JSON.parse(vm.runInContext("JSON.stringify(load('lib',{}))", context)), library);
  assert.equal(vm.runInContext('persistLibrary({"Séance":prog})', context), true);
@@ -30,14 +31,14 @@ test('existing ClickRun library remains separate from the other application', ()
 test('existing ClickRun history database is opened without changing its schema', async () => {
  const existing = {sessions:[{id:'saved-session'}]};
  let opened;
- const context = vm.createContext({
+ const context = withUnits(vm.createContext({
   indexedDB:{open(name, version) {
    opened = {name,version};
    const request = {};
    queueMicrotask(()=>{request.result=existing;request.onsuccess();});
    return request;
   }}
- });
+ }));
  vm.runInContext(history, context);
  assert.equal(await vm.runInContext('openHistoryDb()', context), existing);
  assert.deepEqual(opened, {name:'clickrun-history',version:1});
