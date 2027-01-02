@@ -103,4 +103,8 @@ Depuis une séance sélectionnée ou le détail d'une séance de l'historique, *
 
 ## Unités
 
-**Réglages > Affichage > Unités** choisit entre métrique et impérial. Seul l'affichage change : les séances, le pilotage du tapis (par pas de 0,1 km/h), les fichiers XML, TCX et FIT restent en unités métriques.
+**Réglages > Langue et affichage > Unités** choisit entre métrique et impérial. Seul l'affichage change : les séances, le pilotage du tapis (par pas de 0,1 km/h), les fichiers XML, TCX et FIT restent en unités métriques.
+
+## Langue
+
+**Réglages > Langue et affichage** choisit français ou anglais, annonces vocales comprises. Le code reste écrit en français ; le dictionnaire `EN_TEXT` d'`index.html` donne l'anglais. `tests/i18n.test.cjs` échoue si un texte n'a pas de traduction. Les noms saisis par l'utilisateur ne sont pas traduits.
