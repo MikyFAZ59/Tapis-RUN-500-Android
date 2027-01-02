@@ -100,3 +100,7 @@ La roue dentée, en haut à droite de l'accueil, ouvre la page Réglages : profi
 ## Séance similaire
 
 Depuis une séance sélectionnée ou le détail d'une séance de l'historique, **Séance similaire** propose une variante : difficulté de −10 à +10 %, durée, vitesse ou pente, et forme du fractionné (identique, plus court, plus long, pyramide). Échauffement et retour au calme sont conservés. Le pourcentage s'applique tel quel au temps d'effort ; les autres réglages varient moins, car ils pèsent davantage. C'est une estimation.
+
+## Unités
+
+**Réglages > Affichage > Unités** choisit entre métrique et impérial. Seul l'affichage change : les séances, le pilotage du tapis (par pas de 0,1 km/h), les fichiers XML, TCX et FIT restent en unités métriques.
