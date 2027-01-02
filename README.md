@@ -108,3 +108,7 @@ Depuis une séance sélectionnée ou le détail d'une séance de l'historique, *
 ## Langue
 
 **Réglages > Langue et affichage** choisit français ou anglais, annonces vocales comprises. Le code reste écrit en français ; le dictionnaire `EN_TEXT` d'`index.html` donne l'anglais. `tests/i18n.test.cjs` échoue si un texte n'a pas de traduction. Les noms saisis par l'utilisateur ne sont pas traduits.
+
+## Thèmes de couleur
+
+**Réglages > Langue et affichage > Thème de couleur** : Original (par défaut), Moderne, Contrasté, Dynamique, Sobre, chacun en sombre et en clair. Le choix pose `data-palette` sur `<html>` ; les règles sont à la fin de la feuille de style, rien ne change pour Original. Les couleurs des zones cardiaques et des types de séance sont communes à tous les thèmes.
